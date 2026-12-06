@@ -1,7 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Carousel from '../components/Carousel.astro';
+
+const APP_ID = 4614490;
+const steampage_response = await fetch(`https://store.steampowered.com/api/appdetails?appids=${APP_ID}`);
+const data = await steampage_response.json();
+
+const screenshots = data[APP_ID].data.screenshots;
 ---
 
 <Layout>
-    testing
+    <Carousel images={screenshots}></Carousel>
+
+    <iframe src="https://store.steampowered.com/widget/4614490/" frameborder="0" width="646" height="190"></iframe>
 </Layout>

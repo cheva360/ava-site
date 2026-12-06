@@ -1,0 +1,39 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr 15vw;
+}
+
+footer {
+    background: black;
+    color: white;
+}
+
+div {
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.carouselItem {
+    max-width: 1200px;
+    height: auto;
+}
+.prev, .next {
+    font-size: 3em;
+    user-select: none;
+}
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+.active, .dot:hover {
+    background-color: #717171;
+}

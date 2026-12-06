@@ -22,6 +22,7 @@ To view the site, you can run one of several commands in the project's root dire
 
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
+    - https://stackoverflow.com/questions/23307051/keep-footer-at-bottom-but-not-sticky
 
 
 
