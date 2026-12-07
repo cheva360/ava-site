@@ -3,16 +3,16 @@ const { images } = Astro.props;
 ---
 
 <div class="carouselContainer">
-    {images.map(item => (
-        <img src={item.path_full} class="carouselItem" width="500" height="500">
+    {images.map(img => (
+        <img src={img.path_full} class="carouselItem" width="500" height="500">
     ))}
 
     <a class="prev">&#10094;</a>
     <a class="next">&#10095;</a>
 
     <div class="dots">
-        {images.map(() => (
-            <span class="dot"></span>
+        {images.map(img => (
+            <span class="dot"><img src={img.path_full} alt="screenshot, small" width="15" height="15"></span>
         ))}
     </div>
 </div>
