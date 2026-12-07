@@ -1,4 +1,6 @@
 ---
+import { MuxPlayer } from "@mux/mux-player-astro";
+
 import Layout from '../layouts/Layout.astro';
 import Carousel from '../components/Carousel.astro';
 
@@ -12,13 +14,14 @@ import down_arrow from '../assets/down-arrow2-svgrepo-com.svg';
 
 <Layout>
     <section id="hero">
-        <div id="downJump">
-            <a href="#content"><img src={down_arrow.src} alt="down" width="100" height="100"></a>
-            <a href="https://store.steampowered.com/app/4614490/AI_VS_ARTISTS/" target="_blank">WISHLIST NOW</a>
-            <a href="#content"><img src={down_arrow.src} alt="down" width="100" height="100"></a>
-        </div>
+        <MuxPlayer id="trailer" playbackId="2wTR00bceAKP02zDCMEtqP1C01J6A1VQnOgrvcuZ3zZHjs" muted="true" autoplay="true" loop="true" style="--controls:none;"/>
     </section>
     <section id="content">
+        <a id="wishlistButton" href="https://store.steampowered.com/app/4614490/AI_VS_ARTISTS/" target="_blank">WISHLIST NOW</a>
+        <div id="arrowBar">
+            <img src={down_arrow.src} alt="down" width="100" height="100">
+            <img src={down_arrow.src} alt="down" width="100" height="100">
+        </div>
         <section>
             <h2>YOU ARE A PRODIGY</h2>
             <p>
