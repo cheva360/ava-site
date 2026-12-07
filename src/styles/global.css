@@ -43,18 +43,20 @@ footer {
 }
 .dot {
     cursor: pointer;
+    width: 15px;
+    height: 15px;
     margin: 0 2px;
     background-color: #bbb;
-    /* border-radius: 50%; */
+    border-radius: 50%;
     display: inline-block;
     transition: background-color 0.3s ease;
 }
-.dot img {
-    height: 3em;
-    width: auto;
-    padding: 5px;
-    vertical-align: middle;
-}
+/* .dot img { */
+/*     height: 3em; */
+/*     width: auto; */
+/*     padding: 5px; */
+/*     vertical-align: middle; */
+/* } */
 .active, .dot:hover {
     background-color: #717171;
 }
