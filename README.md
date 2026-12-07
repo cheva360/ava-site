@@ -23,6 +23,7 @@ To view the site, you can run one of several commands in the project's root dire
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
     - https://stackoverflow.com/questions/23307051/keep-footer-at-bottom-but-not-sticky
+    - https://www.w3schools.com/howto/howto_js_slideshow.asp
 
 
 
@@ -52,11 +53,11 @@ To view the site, you can run one of several commands in the project's root dire
 In a couple of sentences each, describe your app's ...
 
 8. re-usable components.
-We have a header and footer present on every page, along with a 'base layout' that houses both (so that we could just add page content to this layout, instead of adding the header/footer components to each page).
+We have a header and footer present on every page, along with a 'base layout' that houses both (so that we could just add page content to this layout, instead of adding the header/footer components to each page). We also made a carousel component to browse through the gameplay images.
 
 
 9. pages.
-
+For this website, we have a home page with the primary information about the game, along with a page about the team behind it.
 
 
 10. interactive feature(s).
@@ -65,7 +66,7 @@ We have a header and footer present on every page, along with a 'base layout' th
 
 ### Part 3: Advanced feature
 11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
-
+We **fetched data from a public API**, specifically Steam's appdetails API. By parsing the return JSON, we were able to retrieve gameplay screenshots from the official Steam page and display them on our website (as well as stay updated if they ever change). This allows for users to quickly see the game's content without leaving the site, serving our purpose of being an informational page.
 
 
 ### Part 4: Design & accessibility

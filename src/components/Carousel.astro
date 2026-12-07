@@ -7,13 +7,13 @@ const { images } = Astro.props;
         <img src={img.path_full} class="carouselItem" width="500" height="500">
     ))}
 
-    <a class="prev">&#10094;</a>
-    <a class="next">&#10095;</a>
-
     <div class="dots">
         {images.map(img => (
             <span class="dot"><img src={img.path_full} alt="screenshot, small" width="15" height="15"></span>
         ))}
     </div>
+
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
 </div>
 <script src="../scripts/carousel.js"></script>
