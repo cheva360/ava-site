@@ -10,12 +10,20 @@ footer {
     color: white;
 }
 
-div {
-    word-wrap: break-word;
-    white-space: pre-wrap;
-    word-break: break-word;
+/* top section AKA 'hero' */
+#hero {
+    display: flex;
+    background: gray;
+    min-height: 50vw;
+}
+#downJump {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-self: flex-end;
 }
 
+/* carousel shiz */
 .carouselItem {
     max-width: 1200px;
     height: auto;

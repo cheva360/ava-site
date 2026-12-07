@@ -5,11 +5,20 @@ import Carousel from '../components/Carousel.astro';
 const APP_ID = 4614490;
 const steampage_response = await fetch(`https://store.steampowered.com/api/appdetails?appids=${APP_ID}`);
 const data = await steampage_response.json();
-
 const screenshots = data[APP_ID].data.screenshots;
+
+import down_arrow from '../assets/down-arrow2-svgrepo-com.svg';
 ---
 
 <Layout>
+    <section id="hero">
+        <div id="downJump">
+            <a href="#content"><img src={down_arrow.src} alt="down" width="100" height="100"></a>
+            <a href="#content"><img src={down_arrow.src} alt="down" width="100" height="100"></a>
+        </div>
+    </section>
+    <section id="content"></section>
+
     <Carousel images={screenshots}></Carousel>
 
     <iframe src="https://store.steampowered.com/widget/4614490/" frameborder="0" width="646" height="190"></iframe>
