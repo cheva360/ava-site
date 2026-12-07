@@ -1,19 +1,27 @@
 ---
+import arrow from '../assets/DownArrow.svg';
+
 const { images } = Astro.props;
 ---
 
 <div class="carouselContainer">
-    {images.map(img => (
-        <img src={img.path_full} class="carouselItem" width="500" height="500">
-    ))}
-
-    <div class="dots">
+    <div class="carouselStage">
         {images.map(img => (
-        <span class="dot"></span>
+            <img src={img.path_full} class="carouselItem" width="1920" height="1080" alt="Game screenshot">
         ))}
-    </div>
 
-    <a class="prev">&#10094;</a>
-    <a class="next">&#10095;</a>
+        <div class="dots">
+            {images.map(img => (
+                <span class="dot"></span>
+            ))}
+        </div>
+
+        <button type="button" class="prev" aria-label="Previous screenshot">
+            <img src={arrow.src} alt="" width="100" height="100">
+        </button>
+        <button type="button" class="next" aria-label="Next screenshot">
+            <img src={arrow.src} alt="" width="100" height="100">
+        </button>
+    </div>
 </div>
 <script src="../scripts/carousel.js"></script>

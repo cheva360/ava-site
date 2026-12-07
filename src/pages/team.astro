@@ -1,6 +1,212 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const lead = { name: 'Zoya McDonnell', role: 'Project Lead; Producer; 2D Artist' };
+
+type Department = { title: string; members: { name: string; role: string }[] };
+
+// Each person is listed once, under their primary department, with their full role text.
+const leftColumn: Department[] = [
+    {
+        title: 'Production',
+        members: [
+            { name: 'Kristin Zhang', role: 'Producer' },
+            { name: 'Lucas Zhong', role: 'Producer' },
+        ],
+    },
+    {
+        title: 'Writing',
+        members: [
+            { name: 'Theo Gutierrez', role: 'Writing Lead' },
+            { name: 'Kyra Oh', role: 'Writer' },
+            { name: 'Logan Heine', role: 'Writer; Game Designer' },
+            { name: 'Myria Lazarus', role: 'Writer' },
+        ],
+    },
+    {
+        title: 'Game Design',
+        members: [
+            { name: 'Tyler Wang', role: 'Gameplay and System Design' },
+        ],
+    },
+    {
+        title: 'Programming',
+        members: [
+            { name: 'Noah Conzetti', role: 'Programming Lead' },
+            { name: 'June Hwijung Kim', role: 'Programmer' },
+            { name: 'Andy Nguyen', role: 'Programmer' },
+            { name: 'Kevin Deng', role: 'Programmer' },
+        ],
+    },
+    {
+        title: 'Music & Audio',
+        members: [
+            { name: 'Daniel Reyna', role: 'Music' },
+            { name: 'Andrew Nguyen', role: 'Music' },
+            { name: 'Lucas Lek', role: 'Music' },
+            { name: 'Natham', role: 'Music' },
+            { name: 'Elias TD', role: 'Audio' },
+            { name: 'Sebastian Magana', role: 'Sound Designer; Sound Engineer' },
+            { name: 'Alex Bennett', role: 'Voice Director; Writer' },
+        ],
+    },
+    {
+        title: 'Marketing',
+        members: [
+            { name: 'Nicole Utama', role: 'Social Media Lead' },
+        ],
+    },
+];
+
+const rightColumn: Department[] = [
+    {
+        title: '2D Art',
+        members: [
+            { name: 'Isabel Matsuno', role: '2D Artist Lead; Cinematics' },
+            { name: 'Seraphine Ho', role: '2D Artist' },
+            { name: 'Isabelle Eriksson', role: '2D Artist' },
+            { name: 'Odalys Vasquez-Lopez', role: '2D Artist' },
+            { name: 'Skylar Antoniewicz', role: '2D Artist; Producer' },
+            { name: 'Helena Shi', role: '2D Artist' },
+            { name: 'Valerie Pham', role: '2D Artist' },
+            { name: 'Sebastian Amirola', role: '2D Artist; 3D Artist; Voice Actor' },
+            { name: 'Erin Teow', role: '2D Artist' },
+        ],
+    },
+    {
+        title: '3D Art',
+        members: [
+            { name: 'Jacob Ho', role: '3D Artist Lead' },
+            { name: 'Juliana Maldonado', role: '3D Artist' },
+            { name: 'Justin Dawn', role: '3D Artist' },
+        ],
+    },
+    {
+        title: 'Environmental Art',
+        members: [
+            { name: 'Julian Li', role: 'Environmental Art Lead' },
+        ],
+    },
+    {
+        title: 'Technical Art',
+        members: [
+            { name: 'Khang Vu', role: 'Technical Artist' },
+            { name: 'Ishaan Mittal', role: 'Technical Artist' },
+        ],
+    },
+    {
+        title: 'UI/UX',
+        members: [
+            { name: 'Zoe Glenn', role: 'UI/UX Lead' },
+        ],
+    },
+];
+
+const columns = [leftColumn, rightColumn];
 ---
 
-<Layout>
+<Layout pageTitle="Our Team">
+    <div class="credits">
+        <div class="creditsLead">
+            <h2>A Game Made by {lead.name}.</h2>
+            <p>{lead.role}</p>
+        </div>
+
+        <div class="creditsColumns">
+            {columns.map(column => (
+                <div class="creditsColumn">
+                    {column.map(dept => (
+                        <section class="department">
+                            <h3>{dept.title}</h3>
+                            <ul>
+                                {dept.members.map(member => (
+                                    <li>
+                                        <span class="memberName">{member.name}</span>
+                                        <span class="memberRole">{member.role}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
+                </div>
+            ))}
+        </div>
+    </div>
 </Layout>
+
+<style>
+    .credits {
+        box-sizing: border-box;
+        width: min(92vw, 1100px);
+        margin: 0 auto;
+        padding: clamp(4rem, 10vw, 7rem) 0 4rem;
+        color: white;
+        font-family: 'Elegant Typewriter', 'Courier New', monospace;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .creditsLead {
+        text-align: center;
+        margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .creditsLead h2 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.75rem);
+    }
+
+    .creditsLead p {
+        margin-top: 0.5rem;
+        font-size: clamp(1rem, 2vw, 1.5rem);
+        opacity: 0.85;
+    }
+
+    .creditsColumns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem clamp(2rem, 8vw, 6rem);
+        align-items: start;
+    }
+
+    .creditsColumn {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .department h3 {
+        margin: 0 0 0.75rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+        font-size: clamp(1.25rem, 2.5vw, 1.9rem);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .department ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .department li {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0.75rem;
+    }
+
+    .memberName {
+        font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    }
+
+    .memberRole {
+        font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+        opacity: 0.75;
+    }
+
+    @media (max-width: 700px) {
+        .creditsColumns {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

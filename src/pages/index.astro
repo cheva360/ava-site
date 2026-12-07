@@ -9,32 +9,56 @@ const steampage_response = await fetch(`https://store.steampowered.com/api/appde
 const data = await steampage_response.json();
 const screenshots = data[APP_ID].data.screenshots;
 
-import down_arrow from '../assets/down-arrow2-svgrepo-com.svg';
+import down_arrow from '../assets/DownArrow.svg';
+import ava_logo from '../assets/AVALogoHighContrast.png';
+import coming_2027 from '../assets/Coming2027.svg';
+import wishlist_bg from '../assets/WishlistBackground.svg';
+import wishlist_text from '../assets/Wishlist.svg';
+import story_text from '../assets/Text.svg';
+import story_backing from '../assets/Backing.webp';
+
+// Both images share the same height, so the SVG's width relative to the webp is the ratio of their aspect ratios.
+const backingRatio = story_backing.width / story_backing.height;
+const textRatio = story_text.width / story_text.height;
+const textWidthPct = (textRatio / backingRatio) * 100;
+
+// Horizontal position of the SVG inside the webp, as % of the webp width:
+//   0                      = flush left
+//   (100 - textWidthPct)/2 = centered
+//   100 - textWidthPct     = flush right
+const textOffsetPct = (100 - textWidthPct) / 2;
 ---
 
 <Layout>
     <section id="hero">
         <MuxPlayer id="trailer" playbackId="2wTR00bceAKP02zDCMEtqP1C01J6A1VQnOgrvcuZ3zZHjs" muted="true" autoplay="true" loop="true" style="--controls:none;"/>
+        <div id="heroOverlay">
+            <img id="heroLogo" src={ava_logo.src} alt="AI VS Artists">
+            <object
+                id="heroComing"
+                class="textSvg"
+                type="image/svg+xml"
+                data={coming_2027.src}
+                style={`aspect-ratio: ${coming_2027.width} / ${coming_2027.height};`}
+                aria-label="Coming 2027"
+            ></object>
+        </div>
+        <div id="arrowBar">
+            <img src={down_arrow.src} alt="" width="100" height="100">
+            <img src={down_arrow.src} alt="" width="100" height="100">
+        </div>
     </section>
     <section id="content">
-        <a id="wishlistButton" href="https://store.steampowered.com/app/4614490/AI_VS_ARTISTS/" target="_blank">WISHLIST NOW</a>
-        <div id="arrowBar">
-            <img src={down_arrow.src} alt="down" width="100" height="100">
-            <img src={down_arrow.src} alt="down" width="100" height="100">
+        <div class="storyBlock">
+            <img src={story_backing.src} alt="" width={story_backing.width} height={story_backing.height}>
+            <object
+                class="textSvg"
+                type="image/svg+xml"
+                data={story_text.src}
+                aria-label="You are a prodigy. Creativity's last bastion."
+            ></object>
         </div>
-        <section>
-            <h2>YOU ARE A PRODIGY</h2>
-            <p>
-                You are Jamie Henry, a prodigious artist with every starry award tattooed upon your sleeve, making a living by directing interactive movies at Valhalla Studios. You've achieved everything you ever dreamed of, but the sacrifices you made to get here still haunt you.
-            </p>
-        </section>
-        <section>
-            <h2>Creativity's Last Bastion</h2>
-            <p>
-                The tech mogul Scylla Corporation has proposed a contest: you and a team of humanity's finest artists must compete against their most cutting-edge AI model, Karibdis, in an all-out, live-streamed battle to create the best interactive movie possible under the same conditions. This is your chance to show what it truly means to be an artist in an age where digital creation is more streamlined and accessible than ever before.
-            </p>
-        </section>
-        <section>
+        <!--<section>
             <h2>Day-to-Day Strife</h2>
             <p>
                 Over the course of the competition, you'll help your team members complete their assigned tasks and work together with your team to pursue a common goal, demonstrate your leadership, or take matters into your own hands if it seems like your team is struggling. The choice is ultimately yours as the leader to do what feels right.
@@ -51,10 +75,16 @@ import down_arrow from '../assets/down-arrow2-svgrepo-com.svg';
             <p>
                 As the human team lead, you'll also have to contend with Karibdis itself as it attempts to wear down your morale. Combined with the ever-present audience and Jamie's own troubled past, you'll have your work cut out for you if you want to stand a chance of winning this competition.
             </p>
-        </section>
+        </section>-->
     </section>
 
     <Carousel images={screenshots}></Carousel>
 
-    <!-- <iframe src="https://store.steampowered.com/widget/4614490/" frameborder="0" width="646" height="190"></iframe> -->
+    <!-- keep this as the LAST element inside <Layout> -->
+    <div id="wishlistSticky">
+        <a id="wishlistButton" href="https://store.steampowered.com/app/4614490/AI_VS_ARTISTS/" target="_blank" rel="noopener" aria-label="Wishlist now">
+            <img class="wlBg" src={wishlist_bg.src} alt="">
+            <img class="wlText" src={wishlist_text.src} alt="Wishlist now">
+        </a>
+    </div>
 </Layout>

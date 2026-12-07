@@ -1,62 +1,322 @@
+/* Elegant Typewriter Bold, the font used in the Coming 2027 artwork */
+@font-face {
+    font-family: 'Elegant Typewriter';
+    src: url('/fonts/ElegantTypewriter-Bold.woff2') format('woff2'),
+         url('/fonts/ElegantTypewriter-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    display: grid;
-    grid-template-rows: auto 1fr 15vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
 }
 
-#content {
-    background: gray;
+main {
+    flex: 1;
+    min-width: 0;
 }
 
 footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem 4rem;
     background: black;
     color: white;
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-weight: 700;
+}
+
+.followUs {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem clamp(3rem, 10vw, 10rem);
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    text-decoration: none;
+    font-size: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+.socials a:first-child {
+    transform: translateX(calc(var(--social-nudge, 1.5rem) * -1));
+}
+
+.socials a:hover span {
+    text-decoration: underline;
 }
 
 /* top section AKA 'hero' */
 #hero {
-    display: flex;
+    position: relative;
+    height: 100vh;   /* fallback */
+    height: 100svh;
+    overflow: hidden;
 }
 
-#arrowBar {
+#trailer {
+    display: block;
     width: 100%;
+    height: 100%;
+    aspect-ratio: auto;            /* stop the player from forcing 16:9 */
+    --media-object-fit: cover;     /* crop instead of letterboxing */
+    --media-object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+#heroOverlay {
+    position: absolute;
+    left: 1%;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
-    justify-content: space-evenly;
-    align-self: flex-end;
-    user-select: none;
-}
-#wishlistButton {
-    /* position: sticky; */
-    /* top: 0; */
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 40%;
 }
 
+#heroOverlay img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
 
-/* carousel shiz */
-.carouselItem {
-    max-width: 80vw;
+#heroOverlay #heroComing {
+    width: 66%;
+}
+
+/* SVGs embedded as <object> so their text stays selectable */
+object.textSvg {
+    display: block;
+    width: 100%;
     height: auto;
 }
-.prev, .next {
-    font-size: 3em;
+
+/* bobbing arrows */
+#arrowBar {
+    --arrow-size: clamp(2rem, 6vw, 7rem);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2vw;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 18%;
+    pointer-events: none;
     user-select: none;
 }
+
+#arrowBar img {
+    width: var(--arrow-size);
+    height: auto;
+    animation: arrowBob 1.6s ease-in-out infinite;
+}
+
+@keyframes arrowBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(calc(var(--arrow-size) * -0.2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #arrowBar img { animation: none; }
+}
+
+/* sticky wishlist button */
+#wishlistSticky {
+    position: sticky;
+    bottom: 0;
+    height: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#wishlistButton {
+    position: absolute;
+    left: 50%;
+    bottom: 2.5rem;
+    transform: translateX(-50%);
+    display: block;
+    width: clamp(180px, 22vw, 320px);
+    pointer-events: auto;
+}
+
+#wishlistButton img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#wishlistButton .wlText {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 71%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, filter 0.15s ease-out;
+}
+
+#wishlistButton:hover .wlText,
+#wishlistButton:focus-visible .wlText {
+    transform: translate(-50%, -50%) scale(1.05);
+    filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* carousel */
+.carouselContainer {
+    width: min(80vw, 1100px);
+    margin: 4rem auto 10rem;
+}
+
+.carouselStage {
+    position: relative;
+}
+
+.carouselItem {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.carouselItem:not(:first-of-type) {
+    display: none;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(2.5rem, 6vw, 5rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.prev { left: 2%; }
+.next { right: 2%; }
+
+.prev img, .next img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    transition: transform 0.15s ease-out;
+}
+
+/* the arrow SVG points down, so rotate it to face left / right */
+.prev img { transform: rotate(90deg); }
+.next img { transform: rotate(-90deg); }
+
+.prev:hover img { transform: rotate(90deg) scale(1.1); }
+.next:hover img { transform: rotate(-90deg) scale(1.1); }
+
+.dots {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 1;
+}
+
 .dot {
     cursor: pointer;
     width: 15px;
     height: 15px;
-    margin: 0 2px;
+    margin: 0;
     background-color: #bbb;
     border-radius: 50%;
     display: inline-block;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
     transition: background-color 0.3s ease;
 }
-/* .dot img { */
-/*     height: 3em; */
-/*     width: auto; */
-/*     padding: 5px; */
-/*     vertical-align: middle; */
-/* } */
+
 .active, .dot:hover {
     background-color: #717171;
+}
+
+/* background image + live-text SVG stacked at the same size */
+.storyBlock {
+    position: relative;
+    width: 100%;
+}
+
+.storyBlock img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* identical size to the webp, so it simply fills the block */
+.storyBlock object.textSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* floating island nav, top right */
+.navIsland {
+    position: fixed;
+    top: clamp(0.5rem, 1.5vw, 1.25rem);
+    right: clamp(0.5rem, 1.5vw, 1.25rem);
+    z-index: 100;
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-weight: 700;
+}
+
+.navIsland nav {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.navIsland a {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    color: white;
+    text-decoration: none;
+    font-size: clamp(0.9rem, 1.4vw, 1.25rem);
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.navIsland a:hover,
+.navIsland a:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.navIsland a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.25);
 }

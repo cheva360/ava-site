@@ -1,4 +1,18 @@
-<header>
-    <a href="/">Home</a>
-    <a href="/team">The Team</a>
+---
+const path = Astro.url.pathname;
+const links = [
+    { label: 'Game', href: '/' },
+    { label: 'Our Team', href: '/team' },
+];
+---
+
+<header class="navIsland">
+    <nav aria-label="Main">
+        {links.map(link => (
+            <a
+                href={link.href}
+                aria-current={path === link.href ? 'page' : undefined}
+            >{link.label}</a>
+        ))}
+    </nav>
 </header>
