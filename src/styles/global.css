@@ -325,3 +325,18 @@ object.textSvg {
     font-family: 'Elegant Typewriter', 'Courier New', monospace;
     font-weight: 700;
 }
+
+/* mobile: center the hero logo + "Coming 2027" and make them large */
+@media (max-width: 768px) {
+    #heroOverlay {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 92%;
+        gap: 1.5rem;
+    }
+
+    #heroOverlay #heroComing {
+        width: 80%;
+    }
+}
