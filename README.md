@@ -28,9 +28,14 @@ Otherwise, to view the site, you can run one of several commands in the project'
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
     - https://stackoverflow.com/questions/23307051/keep-footer-at-bottom-but-not-sticky
     - https://www.w3schools.com/howto/howto_js_slideshow.asp
+    - https://steamapi.xpaw.me/
+    - https://docs.astro.build/en/reference/astro-syntax/#dynamic-html
+    - https://docs.astro.build/en/guides/client-side-scripts/
+    - https://docs.astro.build/en/basics/astro-components/
 
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
+
 Zoya McDonnell (team lead of the game for which we built the website) on thoughts and feedback.
 
 
