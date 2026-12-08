@@ -43,12 +43,12 @@ Zoya McDonnell (team lead of the game for which we built the website) on thought
 ### Overall
 6. How many assignment points do you believe you completed (replace the *'s with your numbers)?
 
-10/10
+11/10
 - 1/1 Styling
 - 1/1 Re-used Component
 - 1/1 Multiple pages
 - 2/2 Interactivity
-- 3/3 Advanced feature
+- 2/3 Advanced feature
 - 2/2 Use of design/ accessibility principle (1 base + 1 bonus)
 - 2/2 Overall compelling submission (1 base + 1 bonus)
 
