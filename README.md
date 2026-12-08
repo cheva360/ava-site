@@ -8,11 +8,15 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 ## Project Basics
 1. What framework(s) did you use?
+
 Astro
 
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
-To view the site, you can run one of several commands in the project's root directory. Both will preview the project locally:
+
+The website is up on a public domain: https://aivsartistsgame.com/
+
+Otherwise, to view the site, you can run one of several commands in the project's root directory. Both will preview the project locally:
     1. ```npm run build``` then ```npm run preview```
     2. OR ```npm run dev``` to view without building, but in development mode
 
@@ -24,7 +28,6 @@ To view the site, you can run one of several commands in the project's root dire
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
     - https://stackoverflow.com/questions/23307051/keep-footer-at-bottom-but-not-sticky
     - https://www.w3schools.com/howto/howto_js_slideshow.asp
-
 
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
@@ -54,22 +57,27 @@ This was the most heavily styled site of all the assignments we worked on, using
 In a couple of sentences each, describe your app's ...
 
 8. re-usable components.
+
 We have a header and footer present on every page, along with a 'base layout' that houses both (so that we could just add page content to this layout, instead of adding the header/footer components to each page). We also made a carousel component to browse through the gameplay images.
 
 
 9. pages.
+
 For this website, we have a home page with the primary information about the game, along with a page about the team behind it, categorized by their departments.
 
 
 10. interactive feature(s).
+
 We implemented a navigation island at the top right to switch between the home and team pages. We also implemented a carousel that fetches gameplay screenshots from the Steam API and allows users, and allows us to dynamically update the site with current up to date screenshots without having to manually update the site. There is also a big wishlist now sticky button that links to the Steam page for the game.
 
 
 ### Part 3: Advanced feature
 11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
+
 We **fetched data from a public API**, specifically Steam's appdetails API. By parsing the return JSON, we were able to retrieve gameplay screenshots from the official Steam page and display them on our website (as well as stay updated if they ever change). This allows for users to quickly see the game's content without leaving the site, serving our purpose of being an informational page.
 
 
 ### Part 4: Design & accessibility
 12. In about a paragraph, describe the design or accessibility principle that your app demonstrates, making sure to justify both **WHY that principle mattered** to prioritize for your app specifically, and HOW that principle is demonstrated in your app's functionality.
-While the design was at the forefront of the design, accesibility was also a priority. When I was making the design, I specifically made higher contrast versions of all the AVA promo assets we currently had, and imported the text art svgs as objects so they could still be read by screen readers / highlighted. Making all the promotional art and assets high contrast both made it more pleasing to read, as well as more accessible.
+
+While the design was at the forefront of the design, accesibility was also a priority. When I was making the design, I specifically made higher contrast versions of all the AVA promo assets we currently had, and imported the text art svgs as objects so they could still be read by screen readers / highlighted. Making all the promotional art and assets high contrast both made it more pleasing to read, as well as more accessible. The website is also made to be responsive, displaying information readably on both desktop and mobile.
