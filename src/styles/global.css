@@ -320,3 +320,9 @@ object.textSvg {
 .navIsland a[aria-current="page"] {
     background: rgba(255, 255, 255, 0.25);
 }
+
+.typewriter,
+.typewriter * {
+    font-family: 'Elegant Typewriter', 'Courier New', monospace;
+    font-weight: 700;
+}
