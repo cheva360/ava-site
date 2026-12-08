@@ -1,8 +1,7 @@
 /* Elegant Typewriter Bold, the font used in the Coming 2027 artwork */
 @font-face {
     font-family: 'Elegant Typewriter';
-    src: url('/fonts/ElegantTypewriter-Bold.woff2') format('woff2'),
-         url('/fonts/ElegantTypewriter-Bold.ttf') format('truetype');
+    src: url('/fonts/ELEGANTTYPEWRITER-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;

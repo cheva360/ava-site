@@ -4,13 +4,14 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import { Font } from "astro:assets";
 import background from '../assets/Background.svg';
-const { pageTitle } = Astro.props;
+import icon from '../assets/JamieYayChibi.png';
+const { pageTitle = 'Ai Vs. Artists' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico?" />
+        <link rel="icon" type="image/png" href={icon.src} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0" />
         <meta name="generator" content={Astro.generator} />
 
