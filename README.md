@@ -46,6 +46,7 @@ Zoya McDonnell (team lead of the game for which we built the website) on thought
 
 ### Part 1: Styling
 7. In a couple of sentences, describe what **styling** you applied to your app to differentiate it from your framework's default components. Make sure to point out your colors, font, and other CSS property.
+
 This was the most heavily styled sight of all the assignments we worked on, using a custom svg objects for icons, text art to give the custom shadows and weight, as well as background webp images. There is also the background player that plays the trailer custom edited for the site, that fades into the svg halftone background. Seeing as the svgs were very complicated and big in size, I kept it to only the text and converted all the other assets into webp to keep the site lighter. I also decided to go the extra mile in publishing the site on a custom domain.
 
 
